@@ -1,0 +1,25 @@
+<launch>
+  <arg name="image_topic" default="/renderer/image_raw" />
+  <arg name="bind_address" default="192.168.144.108" />
+  <arg name="port" default="8554" />
+  <arg name="mount_path" default="/stream=0" />
+  <arg name="width" default="0" />
+  <arg name="height" default="0" />
+  <arg name="fps" default="30" />
+  <arg name="bitrate" default="6000000" />
+  <arg name="max_qp" default="0" />
+  <arg name="profile" default="4" />
+
+  <node pkg="rtsp_publisher" type="ros_to_rtsp_cpp" name="rtsp_publisher_evk" output="screen">
+    <param name="image_topic" value="$(arg image_topic)" />
+    <param name="bind_address" value="$(arg bind_address)" />
+    <param name="port" value="$(arg port)" />
+    <param name="mount_path" value="$(arg mount_path)" />
+    <param name="width" value="$(arg width)" />
+    <param name="height" value="$(arg height)" />
+    <param name="fps" value="$(arg fps)" />
+    <param name="bitrate" value="$(arg bitrate)" />
+    <param name="max_qp" value="$(arg max_qp)" />
+    <param name="profile" value="$(arg profile)" />
+  </node>
+</launch>

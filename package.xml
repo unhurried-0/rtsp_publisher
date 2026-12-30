@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>rtsp_publisher</name>
+  <version>1.0.0</version>
+  <description>C++17 hardware-accelerated ROS-to-RTSP H.264 streamer for DAVIS346 and EVK event cameras on Jetson</description>
+  <maintainer email="zhu@todo.todo">zhu</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>sensor_msgs</depend>
+</package>

@@ -1,0 +1,49 @@
+<launch>
+  <!-- EVK 一体化启动文件：复用纯相机 Nodelet 零拷贝 + C++17 硬件 RTSP 图传 -->
+  <arg name="bind_address" default="192.168.144.108" />
+  <arg name="port" default="8554" />
+  <arg name="mount_path" default="/stream=0" />
+  <arg name="width" default="0" />
+  <arg name="height" default="0" />
+  <arg name="fps" default="30" />
+  <arg name="bitrate" default="6000000" />
+  <arg name="max_qp" default="0" />
+  <arg name="profile" default="4" />
+
+  <!-- 渲染器参数（仅影响可视化渲染，不改动 /event_camera/events） -->
+  <arg name="display_type" default="fast_time_slice" />
+  <arg name="accumulation_time_ms" default="15.0" />
+  <arg name="max_render_bytes" default="1200000" />
+  <arg name="max_buffer_bytes" default="4194304" />
+
+  <!-- 相机芯片级参数（默认加载 imx646_low_noise.bias 抑制背景噪点；传 bias_file:= 可切回芯片默认全 0） -->
+  <arg name="bias_file" default="$(find metavision_driver)/config/imx646_low_noise.bias" />
+  <arg name="trail_filter" default="false" />
+  <arg name="trail_filter_type" default="trail" />
+  <arg name="trail_filter_threshold" default="5000" />
+
+  <include file="$(find event_camera_renderer)/launch/evk_camera_nodelet.launch">
+    <arg name="fps" value="$(arg fps)" />
+    <arg name="display_type" value="$(arg display_type)" />
+    <arg name="accumulation_time_ms" value="$(arg accumulation_time_ms)" />
+    <arg name="max_render_bytes" value="$(arg max_render_bytes)" />
+    <arg name="max_buffer_bytes" value="$(arg max_buffer_bytes)" />
+    <arg name="bias_file" value="$(arg bias_file)" />
+    <arg name="trail_filter" value="$(arg trail_filter)" />
+    <arg name="trail_filter_type" value="$(arg trail_filter_type)" />
+    <arg name="trail_filter_threshold" value="$(arg trail_filter_threshold)" />
+  </include>
+
+  <include file="$(find rtsp_publisher)/launch/evk_rtsp.launch">
+    <arg name="image_topic" value="/renderer/image_raw" />
+    <arg name="bind_address" value="$(arg bind_address)" />
+    <arg name="port" value="$(arg port)" />
+    <arg name="mount_path" value="$(arg mount_path)" />
+    <arg name="width" value="$(arg width)" />
+    <arg name="height" value="$(arg height)" />
+    <arg name="fps" value="$(arg fps)" />
+    <arg name="bitrate" value="$(arg bitrate)" />
+    <arg name="max_qp" value="$(arg max_qp)" />
+    <arg name="profile" value="$(arg profile)" />
+  </include>
+</launch>
